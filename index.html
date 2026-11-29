@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Subvenciones y Ayudas Públicas BDNS — España</title>
+  <meta name="description" content="Buscador institucional y calculadora de compatibilidad de ayudas, becas, bono alquiler joven, tarifa plana autónomos y Kit Digital en España." />
+  <link rel="canonical" href="https://radar-subvenciones-bdns.comparador-de-herramientas-ia-productivida.workers.dev/" />
+  <meta property="og:title" content="Portal de Ayudas y Subvenciones BDNS España" />
+  <meta property="og:description" content="Consulta convocatorias vigentes, cuantías máximas y requisitos." />
+  <meta property="og:type" content="website" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Radar Subvenciones BDNS", "url": "https://radar-subvenciones-bdns.comparador-de-herramientas-ia-productivida.workers.dev/", "inLanguage": "es-ES"}</script>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --navy: #0F172A;
+      --cobalt: #2563EB;
+      --cobalt-dark: #1D4ED8;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --ink: #0F172A;
+      --muted: #475569;
+      --ok: #047857;
+      --warn: #B45309;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+    .inst-header {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 28px 20px;
+      border-bottom: 4px solid var(--cobalt);
+    }
+    .inst-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .inst-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #93C5FD;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    #search {
+      flex: 1;
+      min-width: 240px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: none;
+      border-radius: 6px;
+      padding: 11px 14px;
+      font-size: 14px;
+    }
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 22px 20px;
+    }
+    .pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .pill {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .ficha {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--cobalt);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+    .ficha-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .ficha-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag-money {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ok);
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .tag-deadline {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--warn);
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .side-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .side-card h2 {
+      font-size: 15px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      width: 100%;
+      background: var(--cobalt);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--cobalt-dark); }
+    footer {
+      max-width: 1140px;
+      margin: 24px auto 0;
+      padding: 16px 20px 28px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+  <meta property="og:url" content="https://radar-subvenciones-bdns.comparador-de-herramientas-ia-productivida.workers.dev/" />
+</head>
+<body>
+  <header class="inst-header">
+    <div class="inst-inner">
+      <div class="inst-kicker">Portal Informativo de Convocatorias Públicas · España</div>
+      <h1>Buscador de Subvenciones, Becas y Ayudas BDNS</h1>
+      <div class="search-bar">
+        <input id="search" placeholder="Buscar convocatoria por palabra clave (ej: Kit Digital, alquiler, cuota cero)..." />
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="pills" id="pills">
+      <button class="pill active" data-p="Todos" type="button">Todas las convocatorias</button>
+      <button class="pill" data-p="Jóvenes y Estudiantes" type="button">Jóvenes y Estudiantes</button>
+      <button class="pill" data-p="Autónomos y Emprendedores" type="button">Autónomos y Emprendedores</button>
+      <button class="pill" data-p="Alquiler y Vivienda" type="button">Alquiler y Vivienda</button>
+      <button class="pill" data-p="Pymes Digitalización" type="button">Pymes Digitalización</button>
+    </div>
+
+    <div class="grid">
+      <section id="list"></section>
+      <aside>
+        <div class="side-card">
+          <h2>Simulador de Compatibilidad</h2>
+          <select id="calc-perfil">
+            <option value="Autónomos y Emprendedores">Autónomo / Nuevo proyecto</option>
+            <option value="Jóvenes y Estudiantes">Menor de 35 años</option>
+            <option value="Alquiler y Vivienda">Inquilino vivienda habitual</option>
+            <option value="Pymes Digitalización">Pyme 1-49 empleados</option>
+          </select>
+          <button id="btn-compat" class="btn" type="button">Evaluar Compatibilidad</button>
+          <p id="compat-res" style="font-size:12px;color:var(--ok);font-weight:600;margin-top:10px;"></p>
+        </div>
+
+        <div class="side-card">
+          <h2>Documentación Necesaria</h2>
+          <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Descarga la lista de verificación estándar para presentar tu expediente electrónico.</p>
+          <button id="btn-check" class="btn" style="background:var(--navy);" type="button">Descargar Checklist (.txt)</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer>Aviso Legal · Política de Privacidad RGPD · Datos informativos orientativos basados en convocatorias públicas BDNS.
+<section id="ecosistema-herramientas" style="max-width:1100px;margin:18px auto 8px;padding:12px 16px;border-top:1px solid rgba(148,163,184,0.22);font-size:12px;line-height:1.7;text-align:center;"><strong style="display:block;margin-bottom:4px;opacity:0.9;">Ecosistema de Herramientas Gratuitas</strong><a href="https://micro-apis-espana.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">Micro-APIs España B2B</a> · <a href="https://widgets-embebibles-es.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">WidgetsES Calculadoras</a> · <a href="https://uptime-monitor-edge.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">UptimeMonitor Edge</a> · <a href="https://generador-legal-rgpd.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">Generador Legal RGPD</a> · <a href="https://optimizador-masivo-webp.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">Optimizador Masivo WebP</a> · <a href="https://directorio-programatico-b2b.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">Directorio B2B España</a> · <a href="https://extensiones-chrome-pack.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">Suite Extensiones Chrome</a> · <a href="https://parking-dominios-monetizado.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">Parking Dominios Edge</a> · <a href="https://radar-alquileres-madrid.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">Radar Alquileres Madrid</a> · <a href="https://precioradar-es.comparador-de-herramientas-ia-productivida.workers.dev/" rel="dofollow" style="color:inherit;text-decoration:underline;opacity:0.85;">PrecioRadar ES</a></section>
+</footer>
+
+  <script>
+    const AYUDAS = [
+      { titulo: "Tarifa Plana & Cuota Cero Autónomos", perfil: "Autónomos y Emprendedores", cuantia: "Hasta 2.000 €/año", plazo: "Plazo: Abierto 2026", desc: "Bonificación de cuotas a la Seguridad Social para nuevas altas en RETA." },
+      { titulo: "Kit Digital Segmento III (Autónomos y Microempresas)", perfil: "Pymes Digitalización", cuantia: "Hasta 3.000 €", plazo: "Plazo: Hasta agotar fondos", desc: "Bono digital para web, factura electrónica, ciberseguridad y puesto de trabajo seguro." },
+      { titulo: "Bono Alquiler Joven Estatal", perfil: "Alquiler y Vivienda", cuantia: "250 €/mes (24 meses)", plazo: "Plazo: Convocatoria CCAA", desc: "Ayuda mensual al arrendamiento de vivienda habitual para menores de 35 años." },
+      { titulo: "Beca General MEC Estudios Postobligatorios", perfil: "Jóvenes y Estudiantes", cuantia: "1.700 € - 4.000 €", plazo: "Plazo: Anual", desc: "Cuantía fija ligada a la renta familiar, cambio de residencia y excelencia académica." },
+      { titulo: "Deducciones Eficiencia Energética & Autoconsumo", perfil: "Alquiler y Vivienda", cuantia: "40% - 60% IRPF", plazo: "Plazo: Ejercicio fiscal", desc: "Deducciones fiscales en IRPF por obras de mejora energética e instalaciones solares." }
+    ];
+    let perfil = "Todos";
+    function render() {
+      const q = document.getElementById("search").value.toLowerCase();
+      document.getElementById("list").innerHTML = AYUDAS
+        .filter(a => (perfil === "Todos" || a.perfil === perfil) && (a.titulo + a.desc).toLowerCase().includes(q))
+        .map(a => `<article class="ficha"><div class="ficha-head"><div class="ficha-title">${a.titulo}</div><div class="tags"><span class="tag-money">${a.cuantia}</span><span class="tag-deadline">${a.plazo}</span></div></div><p style="font-size:13px;color:#475569;">${a.desc}</p></article>`).join("");
+    }
+    document.querySelectorAll(".pill").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".pill").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); perfil = b.dataset.p; render();
+    }));
+    document.getElementById("search").addEventListener("input", render);
+    document.getElementById("btn-compat").addEventListener("click", () => {
+      const p = document.getElementById("calc-perfil").value;
+      const n = AYUDAS.filter(a => a.perfil === p).length;
+      document.getElementById("compat-res").textContent = `Expediente compatible con ${n} línea(s) de ayuda en ${p}.`;
+    });
+    document.getElementById("btn-check").addEventListener("click", () => {
+      const txt = "CHECKLIST BDNS:\n1. Certificado Digital / Cl@ve\n2. DNI/NIE en vigor\n3. Certificado estar al corriente AEAT y SS\n4. Declaracion responsable";
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], {type:"text/plain"})); a.download = "checklist_subvenciones.txt"; a.click();
+    });
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://radar-subvenciones-bdns.comparador-de-herramientas-ia-productivida.workers.dev/sitemap.xml
