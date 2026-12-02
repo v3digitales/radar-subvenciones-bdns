@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://radar-subvenciones-bdns.comparador-de-herramientas-ia-productivida.workers.dev/sitemap.xml
-Disallow: /.env
-Disallow: /.git/
-Disallow: /.dev/
+
+Sitemap: https://v3digitales.github.io/radar-subvenciones-bdns/sitemap.xml
